@@ -1,0 +1,323 @@
+<mvc:View controllerName="com.lc.transfer.ocpna.zlctransfercogs.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+
+
+
+     
+
+        <content>
+
+        <HBox class="sapUiSmallMarginTop" width="100%" alignItems="Center" justifyContent="Center">
+
+            <Label text="Select Month" labelFor="DP10" class="sapUiTinyMarginEnd" />
+    <DatePicker
+        id="DP10"
+        value="{
+            path: '/valueDP10',
+            type: 'sap.ui.model.type.Date',
+            formatOptions: {
+                pattern: 'MM-y'
+            }
+        }"
+        width="10rem" />
+
+    <Button
+        text="Go"
+        icon="sap-icon://search"
+        press=".onGo"
+        class="sapUiTinyMarginBegin" />
+</HBox>
+
+            <Table
+                id="idLandingCostTable"
+                 mode="MultiSelect"
+                growing="true"
+                    selectionChange=".onSelectionChange"
+
+                growingScrollToLoad="true"
+                items="{
+                    path: 'LandingCost>/ZI_LANDINGCOST_DELIVERY'
+                }">
+
+                <headerToolbar>
+
+                    <Toolbar>
+
+                        <Title
+                text="Landing Cost Transfer" />
+
+            <ToolbarSpacer />
+
+            <Button
+                text="Post Cogs"
+                icon="sap-icon://accept"
+                press=".onPostCogs" />
+
+                 <Button
+                text="Delete Selected Records"
+                visible="false"
+                icon="sap-icon://accept"
+                press=".deleteSelectedRecords" />
+
+            <Button
+                text="Refresh"
+                icon="sap-icon://refresh"
+                press=".onRefresh" />
+
+                    </Toolbar>
+
+                </headerToolbar>
+
+                <columns>
+
+                    <Column width="5rem">
+                        <Text text="Posting Date" />
+                    </Column>
+
+                    <Column width="5rem">
+                        <Text text="Inventory Qty" />
+                    </Column>
+
+                    <Column width="5rem">
+                        <Text text="Supplier" />
+                    </Column>
+
+                    <Column width="4rem">
+                        <Text text="Material" />
+                    </Column>
+
+<Column width="8rem">
+    <Text text="Reference" />
+</Column>
+
+<Column width="8rem">
+    <Text text="Item Reference" />
+</Column>
+                    <Column width="6rem">
+                        <Text text="Credit GL Account" />
+                    </Column>
+
+                    <Column width="6rem">
+                        <Text text="Valuation Type" />
+                    </Column>
+
+                    <Column width="7rem">
+                        <Text text="Material Doc" />
+                    </Column>
+
+                    <Column width="6rem">
+                        <Text text="Landing Cost Document" />
+                    </Column>
+
+                       <Column width="6rem">
+                        <Text text="WBS Element" />
+                    </Column>
+
+                    <Column width="4rem">
+                        <Text text="Currency" />
+                    </Column>
+
+                    <Column width="6rem">
+                        <Text text="Landing Cost" />
+                    </Column>
+
+                    <Column width="7rem">
+                        <Text text="Inventory Amount" />
+                    </Column>
+
+                    <Column width="5rem">
+                        <Text text="Old Price" />
+                    </Column>
+
+                    <Column width="5rem">
+                        <Text text="New Price" />
+                    </Column>
+
+                    <Column width="10rem">
+    <Text text="Landing Cost Per Unit" />
+</Column>
+
+<Column width="6rem">
+    <Text text="Delivered Qty" />
+</Column>
+
+<Column width="10rem">
+    <Text text="Delivered Landing Cost" />
+</Column>
+
+                    <Column width="6rem">
+                        <Text text="COGS GL" />
+                    </Column>
+
+                    <Column width="6rem">
+                        <Text text="GI Date" />
+                    </Column>
+
+                </columns>
+
+                <items>
+
+                    <ColumnListItem>
+
+                        <cells>
+
+                            <Text
+                                text="{
+                                    path: 'LandingCost>PostingDate',
+                                    type: 'sap.ui.model.type.Date',
+                                    formatOptions: {
+                                        pattern: 'yyyy-MM-dd'
+                                    }
+                                }" />
+
+
+
+
+ <Text
+                                text="{LandingCost>InventoryQty}" />
+                            <Text
+                                text="{LandingCost>Supplier}" />
+
+                            <Text
+                                text="{LandingCost>Material}" />
+
+                                <Text text="{LandingCost>Reference}" />
+
+<Text text="{LandingCost>ItemReference}" />
+  <Text
+                                text="{LandingCost>CreditGlAccount}" />
+                                
+
+                            <Text
+                                text="{LandingCost>ValuationType}" />
+
+                            <Text
+                                text="{LandingCost>MaterialDocument}" />
+
+                            <Text
+                                text="{LandingCost>LandingCostDocument}" />
+                                <Text
+                                text="{LandingCost>WBSElement}" />
+
+                            <Text
+                                text="{LandingCost>Currency}" />
+<ObjectNumber
+    number="{
+        path: 'LandingCost>LandingCostAmount',
+        type: 'sap.ui.model.type.Float',
+        formatOptions: {
+            groupingEnabled: true,
+            minFractionDigits: 2,
+            maxFractionDigits: 2
+        }
+    }"
+
+     
+    unit="{LandingCost>Currency}" />
+                           
+
+                           <ObjectNumber
+    number="{
+        path: 'LandingCost>InventoryAmount',
+        type: 'sap.ui.model.type.Float',
+        formatOptions: {
+            groupingEnabled: true,
+            minFractionDigits: 2,
+            maxFractionDigits: 2
+        }
+    }"
+
+     
+    unit="{LandingCost>Currency}" />
+
+
+                           <ObjectNumber
+    number="{
+        path: 'LandingCost>OldMaterialPrice',
+        type: 'sap.ui.model.type.Float',
+        formatOptions: {
+            groupingEnabled: true,
+            minFractionDigits: 2,
+            maxFractionDigits: 2
+        }
+    }"
+
+     
+    unit="{LandingCost>Currency}" />
+                  
+
+                          <ObjectNumber
+    number="{
+        path: 'LandingCost>NewMaterialPrice',
+        type: 'sap.ui.model.type.Float',
+        formatOptions: {
+            groupingEnabled: true,
+            minFractionDigits: 2,
+            maxFractionDigits: 2
+        }
+    }"
+
+     
+    unit="{LandingCost>Currency}" />
+
+                         <ObjectNumber
+    number="{
+        path: 'LandingCost>LandingCostPerUnit',
+        type: 'sap.ui.model.type.Float',
+        formatOptions: {
+            groupingEnabled: true,
+            minFractionDigits: 2,
+            maxFractionDigits: 2
+        }
+    }"
+
+     
+    unit="{LandingCost>Currency}" />
+                               
+
+    <Text text="{LandingCost>ActualDeliveredQtyInBaseUnit}" />
+     <ObjectNumber
+    number="{
+        path: 'LandingCost>DeliveryLandingCost',
+        type: 'sap.ui.model.type.Float',
+        formatOptions: {
+            groupingEnabled: true,
+            minFractionDigits: 2,
+            maxFractionDigits: 2
+        }
+    }"
+
+     
+    unit="{LandingCost>Currency}" />
+
+    
+
+ 
+
+                            <Text
+                                text="{LandingCost>CogsGl}" />
+
+                           <Text
+    text="{
+        path: 'LandingCost>CreationDate',
+        type: 'sap.ui.model.type.Date',
+        formatOptions: {
+            pattern: 'dd.MM.yyyy'
+        }
+    }" />
+
+                        </cells>
+
+                    </ColumnListItem>
+
+                </items>
+
+            </Table>
+
+        </content>
+
+     
+    </Page>
+</mvc:View>

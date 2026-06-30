@@ -1,0 +1,10 @@
+{
+    "folders": [
+        {
+            "path": "zsupplierinvoice"
+        }
+    ],
+    "settings": {
+        "SAP HANA Database Explorer.ShowXsAdvancedConnections": true
+    }
+}

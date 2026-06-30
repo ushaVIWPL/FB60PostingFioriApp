@@ -1,0 +1,247 @@
+{
+  "_version": "1.80.0",
+  "sap.app": {
+    "id": "com.ocpna.zsiposting",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.24.0",
+      "toolsId": "10da4c1f-ef4b-45a6-9baf-1d76492b6cf6"
+    },
+    "dataSources": {
+
+      "Config":{
+        "uri": "model/Config.json",
+        "type": "JSON"
+      },
+      "MaterialStock": {
+        "uri": "/sap/opu/odata/sap/API_MATERIAL_STOCK_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+ "LandingCost": {
+        "uri": "/sap/opu/odata/sap/ZI_LANDING_COST_SB/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      
+        "ProductValuation": {
+        "uri": "/sap/opu/odata/sap/API_PRODUCT_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+
+
+        "MaterialDocument": {
+        "uri": "/sap/opu/odata/sap/API_MATERIAL_DOCUMENT_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "MaterialValuation": {
+        "uri": "/sap/opu/odata/sap/API_MATERIAL_VALUATION_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+     
+      "mainService": {
+        "uri": "/sap/opu/odata4/sap/zsb_invoiceposting/srvd_a2x/sap/zsd_invoiceposting/0001/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/zsd_invoiceposting/metadata.xml",
+          "odataVersion": "4.01"
+        }
+      },
+      "API_SUPPLIERINVOICE_PROCESS_SRV": {
+        "uri": "/sap/opu/odata/sap/API_SUPPLIERINVOICE_PROCESS_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/API_SUPPLIERINVOICE_PROCESS_SRV/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "ZSUPPLIERINV-manage": {
+          "semanticObject": "ZSUPPLIERINV",
+          "action": "manage",
+          "title": "{{ZSUPPLIERINV-manage.flpTitle}}",
+          "subTitle": "{{ZSUPPLIERINV-manage.flpSubtitle}}",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.142.12",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.ocpna.zsiposting.i18n.i18n"
+        }
+      },
+      "Supplier": {
+        "dataSource": "mainService",
+            "type": "sap.ui.model.odata.v4.ODataModel",
+
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+
+
+"LandingCost": {
+        "dataSource": "LandingCost",
+        "type": "sap.ui.model.odata.v2.ODataModel",
+        "preload": true,
+        "settings": {}
+      },
+      "ProductValuation": {
+        "dataSource": "ProductValuation",
+        "type": "sap.ui.model.odata.v2.ODataModel",
+        "preload": true,
+        "settings": {}
+      },
+      "MaterialStock": {
+        "dataSource": "MaterialStock",
+        "type": "sap.ui.model.odata.v2.ODataModel",
+        "preload": true,
+        "settings": {}
+      },
+ "MaterialDocument": {
+        "dataSource": "MaterialDocument",
+        "type": "sap.ui.model.odata.v2.ODataModel",
+        "preload": true,
+        "settings": {}
+      },
+      
+      "MaterialValuation": {
+        "dataSource": "MaterialValuation",
+        "type": "sap.ui.model.odata.v2.ODataModel",
+        "preload": true,
+        "settings": {}
+      },
+       "Config": {
+        "dataSource": "Config",
+        "type": "sap.ui.model.json.JSONModel",
+        "preload": true,
+        "settings": {}
+      },
+      "SUPPLIERINVOICE": {
+        "dataSource": "API_SUPPLIERINVOICE_PROCESS_SRV",
+                "type": "sap.ui.model.odata.v2.ODataModel",
+
+        "preload": true,
+        "settings": {}
+      } 
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "com.ocpna.zsiposting.view",
+        "async": true,
+        "viewPath": "com.ocpna.zsiposting.view"
+      },
+      "routes": [
+        {
+          "name": "RouteMain",
+          "pattern": ":?query:",
+          "target": [
+            "TargetMain"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetMain": {
+          "id": "Main",
+          "name": "Main"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "com.ocpna.zsiposting.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  },
+  "sap.cloud": {
+    "public": true,
+    "service": "comocpnazsiposting"
+  }
+}

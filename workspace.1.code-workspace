@@ -1,0 +1,10 @@
+{
+    "folders": [
+        {
+            "path": "zsiposting"
+        }
+    ],
+    "settings": {
+        "SAP HANA Database Explorer.ShowXsAdvancedConnections": true
+    }
+}

@@ -1,0 +1,415 @@
+<mvc:View
+    controllerName="com.ocpna.zsiposting.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+>
+    <Page
+        id="page"
+        title="{i18n>title}"
+    >
+        <VBox class="sapUiSmallMargin" >
+            <!-- HEADER SECTION -->
+            <Title
+                text="Invoice Details"
+                level="H3"
+            />
+
+            
+
+            <!-- ✅ Proper Alignment Using SimpleForm -->
+            <form:SimpleForm
+                editable="true"
+               
+                layout="ResponsiveGridLayout"
+                labelSpanXL="4"
+                labelSpanL="4"
+                labelSpanM="4"
+                labelSpanS="12"
+                adjustLabelSpan="false"
+                emptySpanXL="5"
+                emptySpanL="4"
+                emptySpanM="4"
+                emptySpanS="0"
+                columnsXL="1"
+                columnsL="1"
+                columnsM="1"
+                singleContainerFullSize="false"
+            >
+
+<Label
+                    text="Item Entry Type"
+                    required="true"
+                />
+                <ComboBox
+                    
+                    selectedKey="{Config>/type}"
+  selectionChange="onTypeChange"
+                     id="idTypes"
+                    items="{Config>/types}"
+                    showSecondaryValues="true"
+                >
+                    <core:Item
+                        key="{Config>type}"
+                        text="{Config>type}"
+                    />
+                </ComboBox>
+
+                <!-- Supplier (ComboBox with search) -->
+                <Label
+                    text="Supplier"
+                    required="true"
+                />
+                <ComboBox
+                    
+                    selectedKey="{/header/supplier}"
+  selectionChange="onSupplierChange"
+                    change="validateHeaderFields"
+                    id="idSupplier"
+                    items="{Supplier>/Suppliers}"
+                    showSecondaryValues="true"
+                >
+                    <core:Item
+                        key="{Supplier>Supplier}"
+                        text="{Supplier>SupplierName}"
+                    />
+                </ComboBox>
+
+                <!-- Amount -->
+                <Label
+                    text="Amount"
+                    required="true"
+                />
+                <Input
+                    liveChange="onAmountLiveChange"
+                    change="onAmountChange"
+                    id="idAmount"
+                   value="{
+        path: '/header/amount',
+        type: 'sap.ui.model.type.Float',
+        formatOptions: {
+            groupingEnabled: true,
+            groupingSeparator: ',',
+            decimalSeparator: '.',
+            minFractionDigits: 2,
+            maxFractionDigits: 2
+        }
+    }"
+                   
+                />
+
+                <!-- Posting Date -->
+                <Label
+                    text="Posting Date"
+                    required="true"
+                />
+                <DatePicker
+                    change="validateHeaderFields"
+                    id="idPostingdate"
+                    value="{/header/postingDate}"
+                        valueFormat="yyyy-MM-dd"
+    displayFormat="dd/MM/yyyy"
+                />
+
+                <!-- Reference -->
+                <Label
+                    text="Reference"
+                    required="true"
+                />
+                <Input
+                    liveChange="validateHeaderFields"
+                    id="idReference"
+                    maxLength="16"
+                    value="{/header/reference}"
+                     change="onReferenceChange"
+                />
+            </form:SimpleForm>
+
+            
+
+            <!-- LINE ITEMS -->
+            <Title
+                text="Line Items"
+                level="H3"
+                class="sapUiSmallMarginTop"
+            />
+
+            <!-- Fixed Toolbar -->
+<Toolbar>
+    <ToolbarSpacer />
+    <Button
+        text="Add Item"
+        press="onAddItem"
+    />
+    <Button
+        text="Delete"
+        press="onDeleteItem"
+    />
+</Toolbar>
+
+<ScrollContainer
+    horizontal="true"
+    vertical="false"
+    height="400px"
+    width="100%"
+>
+            <Table
+                id="dialogTable"
+                items="{/items}"
+                mode="MultiSelect"
+                 fixedLayout="false"
+    width="100rem"
+            >
+              
+                <columns >
+                    <Column width="7rem">
+                        <Text text="Material" />
+                    </Column>
+                    <Column width="7rem">
+                        <Text text="Vessel" />
+                    </Column>
+                    <Column width="7rem">
+                        <Text text="GL Account" />
+                    </Column>
+  <Column width="8rem">
+                        <Text text="Inventory Qty" />
+                    </Column>
+
+                    <Column width="8rem">
+    <Text text="GR Qty" />
+</Column>
+
+<Column width="8rem">
+    <Text text="Unit Price" />
+</Column>
+
+<Column width="11rem">
+    <Text text="Landing Cost" />
+</Column>
+
+
+<Column width="8rem">
+    <Text text="Inventory Amount" />
+</Column>
+
+<Column width="8rem">
+    <Text text="Cogs" />
+</Column>
+
+<Column width="8rem">
+    <Text text="Inventory Balance" />
+</Column>
+
+<Column width="8rem">
+    <Text text="New Inventory Price" />
+</Column>
+
+
+                    <Column width="6rem">
+                        <Text text="Reference" />
+                    </Column>
+                    <Column width="8rem">
+                        <Text text="WBS Element" />
+                    </Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <!-- Material ComboBox -->
+                            <ComboBox
+                                                            selectedKey="{material}"
+
+                                selectionChange="onMaterialChange"
+                                items="{Supplier>/Materials}"
+                                showSecondaryValues="true"
+                            >
+                                <core:ListItem
+                                    key="{Supplier>Product}"
+                                    text="{Supplier>ProductName}"
+                                            additionalText="{Supplier>Product}"
+
+                                />
+                            </ComboBox>
+
+                            <!-- Valuation Type ComboBox -->
+                            <ComboBox
+                                                            selectedKey="{valuationType}"
+
+                                selectionChange="onValuationTypeChange"
+                                items="{Supplier>/ValuationTypes}"
+                                showSecondaryValues="true"
+                            >
+                                <core:Item
+                                    key="{Supplier>InventoryValuationType}"
+                                    text="{Supplier>InventoryValuationType}"
+                                />
+                            </ComboBox>
+
+                            <!-- GL Account ComboBox -->
+                            <ComboBox
+                             selectedKey="{glAccount}"
+                                selectionChange="onGLAccountChange"
+
+                              items="{
+        path: 'Supplier>/GLAccounts',
+        templateShareable: false
+    }"
+                                showSecondaryValues="true"
+                            >
+                                <core:ListItem
+                                    key="{Supplier>GLAccount}"
+                                    text="{Supplier>GLAccountDescription}"
+                                                                                additionalText="{Supplier>GLAccount}"
+
+                                />
+                            </ComboBox>
+
+                                                        <Text text="{inventoryQuantity} {inventoryQuantityUnit}" />
+
+
+<Text text="{grQuantity} {grQuantityUnit}" />
+
+<ObjectNumber
+    number="{
+        path: 'unitPrice',
+        type: 'sap.ui.model.type.Float',
+        formatOptions: {
+            groupingEnabled: true,
+            minFractionDigits: 2,
+            maxFractionDigits: 2
+        }
+    }"
+
+     
+    unit="{currency}" />
+ 
+
+<HBox alignItems="Center" justifyContent="Center">
+
+<Input
+
+ value="{
+        path: 'landingCost',
+        type: 'sap.ui.model.type.Float',
+        formatOptions: {
+            groupingEnabled: true,
+            groupingSeparator: ',',
+            decimalSeparator: '.',
+            minFractionDigits: 2,
+            maxFractionDigits: 2
+        }
+    }"
+     
+type="Text"    width="6rem"
+        liveChange="onLandingCostLiveChange"
+
+    change="onLandingCostChange"
+    visible="{= ${Config>/type} === 'Manual Entry' }"
+/>
+
+<ObjectNumber
+    number="{
+        path: 'landingCost',
+        type: 'sap.ui.model.type.Float',
+        formatOptions: {
+            groupingEnabled: true,
+            minFractionDigits: 2,
+            maxFractionDigits: 2
+        }
+    }"
+
+      visible="{= ${Config>/type} === 'Default' }"
+    unit="{currency}" />
+    
+</HBox>
+
+<ObjectNumber
+    number="{
+        path: 'inventoryAmount',
+        type: 'sap.ui.model.type.Float',
+        formatOptions: {
+            groupingEnabled: true,
+            minFractionDigits: 2,
+            maxFractionDigits: 2
+        }
+    }"
+    unit="{currency}" />
+
+ 
+ 
+                             <ObjectNumber
+    number="{
+        path: 'cogs',
+        type: 'sap.ui.model.type.Float',
+        formatOptions: {
+            groupingEnabled: true,
+            minFractionDigits: 2,
+            maxFractionDigits: 2
+        }
+    }"
+    unit="{currency}" />
+
+                           
+
+                                      <ObjectNumber
+    number="{
+        path: 'inventoryBalance',
+        type: 'sap.ui.model.type.Float',
+        formatOptions: {
+            groupingEnabled: true,
+            minFractionDigits: 2,
+            maxFractionDigits: 2
+        }
+    }"
+    unit="{currency}" />
+
+                           
+
+                            <ObjectNumber
+    number="{
+        path: 'newInventoryPrice',
+        type: 'sap.ui.model.type.Float',
+        formatOptions: {
+            groupingEnabled: true,
+            minFractionDigits: 2,
+            maxFractionDigits: 2
+        }
+    }"
+    unit="{currency}" />
+
+                        
+                            <Text text="{reference}" />
+
+                            <!-- PO ComboBox -->
+                            <ComboBox items="{Supplier>/WBSElements}"  selectedKey="{wbsElement}"
+                                selectionChange="onWBSElementChange">
+                                <core:Item
+                                    key="{Supplier>WBSElement}"
+                                    text="{Supplier>WBSDescription}"
+                                />
+                            </ComboBox>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+            </ScrollContainer>
+        </VBox>
+        <footer>
+            <OverflowToolbar>
+                <ToolbarSpacer />
+                <Button
+                    type="Accept"
+                    text="Post"
+                    press="onPost"
+                />
+                <Button
+                    type="Reject"
+                    text="Cancel"
+                    press="onCancel"
+                />
+            </OverflowToolbar>
+        </footer>
+    </Page>
+</mvc:View>
